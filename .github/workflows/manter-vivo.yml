@@ -1,0 +1,19 @@
+name: Manter vivo
+on:
+  schedule:
+    - cron: '0 12 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  vivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          date -u +%Y-%m-%d > vivo.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vivo.txt
+          git commit -m "Manter o agendamento ligado" && git push || true

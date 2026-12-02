@@ -1,0 +1,15 @@
+name: Comida de Interior
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  rotina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Chamar a rotina
+        env:
+          TOKEN: ${{ secrets.COMIDA_ROTINA_TOKEN }}
+        run: curl -fsS --retry 2 --max-time 60 -X POST -H "Authorization: Bearer $TOKEN" https://comidadeinterior.duattech.com/rotina
