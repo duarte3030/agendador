@@ -1,0 +1,18 @@
+# Vai para .github/workflows/ do repositório público duarte3030/agendador. Ver LEIAME.md ao lado.
+name: Fairhouse, limpeza
+on:
+  schedule:
+    # Uma vez por dia basta. O GitHub atrasa horas e a rotina pode repetir: apaga só o que já venceu.
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  limpeza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Apagar casas vencidas
+        env:
+          TOKEN: ${{ secrets.FAIRHOUSE_LIMPEZA_SEGREDO }}
+        run: |
+          curl -fsS --retry 2 --max-time 60 -X POST -H "Authorization: Bearer $TOKEN" https://fairhouse.duattech.com/v1/limpeza
